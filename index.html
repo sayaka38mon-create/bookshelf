@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="ja">
 <head>
@@ -7,12 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500&display=swap" rel="stylesheet">
 <style>
-  button.au{font-weight:500}
-  header.hero{background:var(--paper);padding-top:0} header.hero .hero-top{padding:56px 0 40px;margin-bottom:32px;background:#1F4A42;box-shadow:0 0 0 100vmax #1F4A42;clip-path:inset(0 -100vmax)} header.hero .hero-top h1 .en,header.hero .hero-top h1 .ja,header.hero .hero-top .tally b{color:#fff} header.hero .hero-top .kicker,header.hero .hero-top .lead,header.hero .hero-top .tally span{color:rgba(255,255,255,.8)}
 :root{
-  --paper:#FFFFFF; --card:#FFFFFF; --ink:#26332F; --muted:#6F7D78; --line:#DDE5E0;
+  --paper:#F8F9F6; --card:#FFFFFF; --ink:#26332F; --muted:#6F7D78; --line:#DDE5E0;
   --night:#F0F4F1; --night-ink:#1F4A42; --night-muted:#6B857D;
   --accent:#2F6F66; --accent-ink:#FFFFFF; --on-c:#26332F;
   --g-novel:#2E5E5A; --g-words:#5E8E84; --g-work:#94B9AF; --g-life:#C5DAD2; --g-learn:#6F8FAE; --g-manga:#B3C6DB;
@@ -179,6 +177,21 @@ mark{background:color-mix(in srgb,var(--accent) 22%,transparent);color:inherit;b
 .backbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px;padding:12px 14px;background:var(--night);border-radius:4px}
 .backbar button{border:1px solid var(--accent);background:var(--card);color:var(--accent);border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer}
 .backbar span{font-family:var(--mincho);font-weight:700;color:var(--night-ink)}
+.gallery{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:26px 20px}
+.gcard{min-width:0}
+.cv{position:relative;aspect-ratio:2/3;border-radius:2px 4px 4px 2px;overflow:hidden;background:var(--c);box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 18px -10px rgba(0,0,0,.35)}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;animation:cvin .4s ease}
+@keyframes cvin{from{opacity:0}to{opacity:1}}
+.cv::after{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent);z-index:2}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 12px 12px 16px;color:#fff;background:linear-gradient(160deg,rgba(255,255,255,.14),transparent 60%)}
+.gic.od + .ph{color:#fff}
+.ph .pt{font-family:var(--mincho);font-weight:700;font-size:15px;line-height:1.45;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.ph .pa{font-size:11px;opacity:.85}
+.gcard[style*="g-work"] .ph,.gcard[style*="g-life"] .ph,.gcard[style*="g-manga"] .ph{color:var(--ink)}
+.cvb{position:absolute;bottom:8px;right:8px;z-index:3;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.gt{margin:10px 0 0;font-family:var(--mincho);font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gau{font-size:11.5px;margin-top:2px}
+@media (max-width:600px){.gallery{grid-template-columns:repeat(3,1fr);gap:18px 12px}.ph .pt{font-size:12.5px}.ph{padding:10px 8px 8px 12px}.gt{font-size:12px}}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;color:var(--muted)}
 
 @media (max-width:860px){
@@ -234,7 +247,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;col
     <div class="controls">
       <div class="filters" id="genres" role="group" aria-label="棚"></div>
       <div class="opts">
-        <div class="viewsw" id="viewsw" role="group" aria-label="表示の切り替え"><button type="button" data-v="books"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.5 4h4.2v16H3.5z M9.2 4h4.2v16H9.2z M15 5.2l3.9-1 4 15.4-3.9 1z"/></svg>本</button><button type="button" data-v="authors"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.8a4.1 4.1 0 1 1 0 8.2a4.1 4.1 0 1 1 0-8.2z M4.3 20.2c0-4.1 3.5-6.7 7.7-6.7s7.7 2.6 7.7 6.7z"/></svg>著者</button><button type="button" data-v="tsundoku"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.3 3.5h11.4v17.2L12 16.6l-5.7 4.1z"/></svg>読みかけ</button></div>
+        <div class="viewsw" id="viewsw" role="group" aria-label="表示の切り替え"><button type="button" data-v="books"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.5 4h4.2v16H3.5z M9.2 4h4.2v16H9.2z M15 5.2l3.9-1 4 15.4-3.9 1z"/></svg>本</button><button type="button" data-v="authors"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.8a4.1 4.1 0 1 1 0 8.2a4.1 4.1 0 1 1 0-8.2z M4.3 20.2c0-4.1 3.5-6.7 7.7-6.7s7.7 2.6 7.7 6.7z"/></svg>著者</button><button type="button" data-v="covers"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.5 3.5h7.5v7.5H3.5z M13 3.5h7.5v7.5H13z M3.5 13h7.5v7.5H3.5z M13 13h7.5v7.5H13z"/></svg>表紙</button><button type="button" data-v="tsundoku"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.3 3.5h11.4v17.2L12 16.6l-5.7 4.1z"/></svg>読みかけ</button></div>
         <select id="year" aria-label="読んだ年"></select>
         <select id="sort" aria-label="並び順">
           <option value="new">新しい順</option>
@@ -255,6 +268,14 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12.5px;col
 
 <script>
 const RAW = `#2021
+わかったさんシリーズ|寺村輝夫|n||
+こまったさんシリーズ|寺村輝夫|n||
+ルルとララシリーズ|あんびるやすこ|n||
+若おかみは小学生！|令丈ヒロ子|n||
+卒業|東野圭吾|q||
+流星の絆|東野圭吾|q||
+往復書簡|湊かなえ|q||
+物語のおわり|湊かなえ|n||
 白ゆき姫殺人事件|湊かなえ|q|B|
 騎士団長殺しⅠ|村上春樹|n|3|
 贖罪|湊かなえ|q|3|
@@ -815,7 +836,10 @@ STRANGE HOUSES|雨穴|n|B|9
 1Q84 BOOK1|村上春樹|n||
 1Q84 BOOK2|村上春樹|n||
 パッキパキ北京|綿矢りさ|n|B|11
-時間のデザイン|井上新八|b||`;
+時間のデザイン|井上新八|b||
+ふしぎな図書館|村上春樹、佐々木マキ|n||11
+台湾有事と存立危機事態がなんとなくわかる本|犬川わか|hn||11
+今の戦争がなんとなくわかる本|犬川わか|hn||11`;
 
 // 積読・読みかけ（2026年の読書キロクの「積読」「進行中」）
 const SHELF_RAW = `p|さみしい夜にはペンを持て|古賀史健|l|x
@@ -873,9 +897,9 @@ const DARK_G = ['novel','words','learn'];
 const gicon = (id, cls='gic') => `<span class="${cls}${DARK_G.includes(id)?' od':''}" style="--c:var(--g-${id})" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="${ICON_PATHS[id].f}"/>${ICON_PATHS[id].s?`<path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="${ICON_PATHS[id].s}"/>`:''}</svg></span>`;
 const RANK = {B:4,'3':3,'2':2,'1':1,'':0};
 // 小説のサブジャンル（1冊に最大2つ）
-const NTAGS = {M:'ミステリ',R:'恋愛',W:'お仕事',Y:'青春',F:'家族',G:'ごはん',L:'',H:''};
-NOVEL_TAGS_EXTRA = {'眠れる美女':'M','脱出':'M'};
-const NOVEL_TAGS = {"白ゆき姫殺人事件": "M", "騎士団長殺しⅠ": "L", "贖罪": "M", "国語、算数、理科、誘拐": "M", "叫びと祈り": "M", "赤い指": "MF", "葉桜の季節に君を想うということ": "MR", "ルビンの壺が割れた": "MR", "氷菓": "MY", "パラレルワールド・ラブストーリー": "MR", "リバース": "M", "ぼくのメジャースプーン": "Y", "medium": "M", "豆の上で眠る": "MF", "容疑者Xの献身": "M", "赤ずきん、旅の途中で死体と出会う": "M", "アリス殺し": "M", "かもめ食堂": "G", "晴れ、ときどき食品サンプル": "M", "ユートピア": "M", "モンスター": "H", "コンビニ人間": "LW", "一華後宮料理帖": "G", "私たちが星座を盗んだ理由": "M", "むかしむかしあるところに死体がありました": "M", "ナミヤ雑貨店の奇蹟": "H", "夜行観覧車": "MF", "獣の城": "M", "6人の嘘つきな大学生": "MY", "君が夏を走らせる": "YF", "イノセントデイズ": "M", "母性": "MF", "桜のような僕の恋人": "R", "ホワイトラビット": "M", "僕は何度でも、君に初めての恋をする": "R", "夢をかなえるゾウ１": "H", "農ガール、農ライフ": "W", "どちらかが彼女を殺した": "M", "おしまいのデート": "H", "花の鎖": "M", "老後の資金がありません！": "F", "悪いものがきませんように": "M", "告白": "M", "悪意": "M", "高校入試": "M", "少女": "MY", "死にたくなったら電話して": "LR", "麦本三歩の好きなもの": "H", "コーヒーが冷めないうちに": "H", "あなたの人生、片づけます": "H", "あの日きみは何をした": "MF", "僕たちはみんな、大人になれなかった": "R", "変な絵": "M", "彼女は存在しない": "M", "人間失格": "L", "か「」く「」し「」ご「」と": "YR", "ポイズンドーター・ホーリーマザー": "MF", "星の王子さま": "L", "世にも奇妙な君物語": "H", "傲慢と善良": "R", "幸福な生活": "M", "本日のメニューは": "G", "恋するゲレンデ": "M", "また、同じ夢を見ていた": "Y", "家庭教師は知っている": "M", "ネタ元": "W", "婚活中毒": "MR", "判決はCMの後で": "M", "星をつける女": "WG", "ナラタージュ": "R", "i": "L", "最高のオバハン": "H", "重力ピエロ": "MF", "その手を握りたい": "R", "Butter": "MG", "明日の子供たち": "W", "氷の仮面": "H", "あまからカルテット": "G", "仮面同窓会": "M", "総理の夫": "W", "危険なビーナス": "M", "王妃の帰還": "Y", "殺した夫が帰ってきました": "M", "騙し絵の牙": "W", "中島ハルコの恋愛相談室": "H", "これはただの夏": "H", "監禁": "M", "本と鍵の季節": "MY", "パンとスープと猫日和": "G", "趣味で腹いっぱい": "H", "レモンと殺人鬼": "M", "桐島、部活やめるってよ": "Y", "家守": "M", "常設展示室": "H", "奥様はクレイジーフルーツ": "R", "わたし、定時で帰ります": "W", "聖母": "MF", "定年オヤジ改造計画": "F", "雨の降る日は学校へ行かない": "Y", "赤ずきん、ピノキオ拾って死体と出会う。": "M", "ランチ酒": "GW", "ナゾトキ・ジパング": "M", "愉楽にて": "R", "中島ハルコは懲りてない！": "H", "店長がバカすぎて": "W", "最高のアフタヌーンティー": "GW", "AX": "MF", "終点のあの子": "Y", "チュベローズで待ってる age22": "W", "ねじまき片思い": "R", "何様": "YW", "校閲ガール ア・ラ・モード": "W", "私をくいとめて": "R", "5人の、ジュンコ": "M", "あなたのぜい肉落とします": "H", "世界地図の下書き": "Y", "たそがれ大食堂": "G", "クワトロフォルマッジ": "M", "サロメ": "H", "Nのために": "MR", "平凡": "H", "伊藤くんAtoE": "R", "億男": "H", "転職の魔王様": "W", "連写": "M", "向こう側の、ヨーコ": "H", "総選挙ホテル": "W", "PK": "M", "本屋のダイアナ": "Y", "オルタネート": "Y", "婚活食堂": "GR", "校閲ガール": "W", "黄金比の縁": "W", "つめたい夜に": "H", "途方もなく霧は流れる": "H", "おばちゃんたちのいるところ": "H", "セシルのもくろみ": "H", "むかし僕が死んだ家": "M", "Iの悲劇": "MW", "わたし、定時で帰ります 2": "W", "栞と嘘の季節": "MY", "盲目的な恋と友情": "R", "華麗なるギャツビー": "LR", "法廷遊戯": "M", "カフーを待ちわびて": "R", "愚者のエンドロール": "MY", "わたしたちは銀のフォークと薬を手にして": "R", "たった、それだけ": "H", "なんで死体がスタジオに！？": "MW", "夏季限定トロピカルパフェ事件": "MY", "代理母出産、はじめました": "F", "肩ごしの恋人": "R", "ブラックショーマンと名もなき街の殺人": "M", "ただ、それだけでよかったんです": "MY", "変な家2": "M", "同姓同名": "M", "むかしむかしある所に、やっぱり死体がありました": "M", "聖女の救済": "M", "私のなかの彼女": "H", "十角館の殺人": "M", "地雷グリコ": "Y", "元彼の遺言状": "MW", "観測者の殺人": "M", "それは秘密の": "H", "777": "M", "方舟": "M", "科捜研の砦": "MW", "儚い羊たちの祝宴": "M", "ファーストラヴ": "M", "ノルウェイの森": "LR", "人魚の眠る家": "MF", "嚙みあわない会話と、ある過去について": "H", "春季限定いちごタルト事件": "MY", "もう別れてもいいですか": "F", "灼熱": "H", "Red": "R", "紙の月": "H", "水車館の殺人": "M", "無人島ロワイヤル": "M", "絶対正義": "M", "天狗屋敷の殺人": "M", "恋せぬふたり": "H", "おいしいごはんが食べられますように": "WG", "縁結びカツサンド": "G", "羊と鋼の森": "WY", "木洩れ日に泳ぐ魚": "M", "剣持麗子のワンナイト推理": "MW", "正欲": "H", "スロウハイツの神様（上）": "Y", "お探し物は図書館まで": "H", "今日未明": "M", "喫茶おじさん": "G", "最後の鑑定人": "MW", "何者": "YW", "たまごの旅人": "W", "月とコーヒー": "H", "三人屋": "G", "生殖記": "H", "舟を編む": "W", "恋とか愛とか優しさなら": "R", "ザ・ロイヤルファミリー": "WF", "駈込み訴え": "L", "対岸の家事": "F", "かわいい結婚": "R", "ついでにジェントルメン": "H", "白鳥とコウモリ（上）": "M", "白鳥とコウモリ（下）": "M", "赤と青とエスキース": "R", "変な地図": "M", "イン・ザ・メガチャーチ": "H", "君が手にするはずだった黄金について": "H", "ガソリン生活": "MF", "スター": "W", "殺人出産": "L", "砂糖菓子の弾丸は撃ちぬけない": "YM", "月曜日の抹茶カフェ": "G", "サンドの女 三人屋": "G", "謎の香りはパン屋から": "MG", "彼女たちの事情": "M", "君のクイズ": "MW", "推しの殺人": "M", "不機嫌な果実": "R", "マイクロスパイ・アンサンブル": "H", "スペードの3": "H", "ある少女にまつわる殺人の告白": "M", "卒業のための犯罪プラン": "M", "蛇にピアス": "L", "看守の流儀": "MW", "さいはての彼女": "H", "とんこつQ&A": "L", "ライ麦畑でつかまえて": "LY", "倒産続きの彼女": "MW", "空飛ぶ広報室": "WR", "ラプラスの魔女": "M", "女王さまの夜食カフェ": "G", "ストロベリー戦争 弁理士・大鳳未来": "MW", "STRANGE HOUSES": "M", "競争の番人": "MW", "女の国会": "WM", "競争の番人 内偵の王子": "MW", "けむたい後輩": "Y", "四維街一号に暮らす五人": "H", "もういちど生まれる": "Y", "女王さまの休日": "G", "恋のゴンドラ": "RM", "彼女は頭が悪いから": "H", "夜は短し歩けよ乙女": "RY", "はるか": "M", "1Q84 BOOK1": "L", "1Q84 BOOK2": "L"};
+const NTAGS = {K:'児童書',M:'ミステリ',R:'恋愛',W:'お仕事',Y:'青春',F:'家族',G:'ごはん',L:'',H:''};
+NOVEL_TAGS_EXTRA = {'わかったさんシリーズ':'KG','こまったさんシリーズ':'KG','ルルとララシリーズ':'KG','若おかみは小学生！':'KW','眠れる美女':'M','脱出':'M'};
+const NOVEL_TAGS = {"白ゆき姫殺人事件": "M", "騎士団長殺しⅠ": "L", "贖罪": "M", "国語、算数、理科、誘拐": "M", "叫びと祈り": "M", "赤い指": "MF", "葉桜の季節に君を想うということ": "MR", "ルビンの壺が割れた": "MR", "氷菓": "MY", "パラレルワールド・ラブストーリー": "MR", "リバース": "M", "ぼくのメジャースプーン": "Y", "medium": "M", "豆の上で眠る": "MF", "容疑者Xの献身": "M", "赤ずきん、旅の途中で死体と出会う": "M", "アリス殺し": "M", "かもめ食堂": "G", "晴れ、ときどき食品サンプル": "M", "ユートピア": "M", "モンスター": "H", "コンビニ人間": "LW", "一華後宮料理帖": "G", "私たちが星座を盗んだ理由": "M", "むかしむかしあるところに死体がありました": "M", "ナミヤ雑貨店の奇蹟": "H", "夜行観覧車": "MF", "獣の城": "M", "6人の嘘つきな大学生": "MY", "君が夏を走らせる": "YF", "イノセントデイズ": "M", "母性": "MF", "桜のような僕の恋人": "R", "ホワイトラビット": "M", "僕は何度でも、君に初めての恋をする": "R", "夢をかなえるゾウ１": "H", "農ガール、農ライフ": "W", "どちらかが彼女を殺した": "M", "おしまいのデート": "H", "花の鎖": "M", "老後の資金がありません！": "F", "悪いものがきませんように": "M", "告白": "M", "悪意": "M", "高校入試": "M", "少女": "MY", "死にたくなったら電話して": "LR", "麦本三歩の好きなもの": "H", "コーヒーが冷めないうちに": "H", "あなたの人生、片づけます": "H", "あの日きみは何をした": "MF", "僕たちはみんな、大人になれなかった": "R", "変な絵": "M", "彼女は存在しない": "M", "人間失格": "L", "か「」く「」し「」ご「」と": "YR", "ポイズンドーター・ホーリーマザー": "MF", "星の王子さま": "L", "世にも奇妙な君物語": "H", "傲慢と善良": "R", "幸福な生活": "M", "本日のメニューは": "G", "恋するゲレンデ": "M", "また、同じ夢を見ていた": "Y", "家庭教師は知っている": "M", "ネタ元": "W", "婚活中毒": "MR", "判決はCMの後で": "M", "星をつける女": "WG", "ナラタージュ": "R", "i": "L", "最高のオバハン": "H", "重力ピエロ": "MF", "その手を握りたい": "R", "Butter": "MG", "明日の子供たち": "W", "氷の仮面": "H", "あまからカルテット": "G", "仮面同窓会": "M", "総理の夫": "W", "危険なビーナス": "M", "王妃の帰還": "Y", "殺した夫が帰ってきました": "M", "騙し絵の牙": "W", "中島ハルコの恋愛相談室": "H", "これはただの夏": "H", "監禁": "M", "本と鍵の季節": "MY", "パンとスープと猫日和": "G", "趣味で腹いっぱい": "H", "レモンと殺人鬼": "M", "桐島、部活やめるってよ": "Y", "家守": "M", "常設展示室": "H", "奥様はクレイジーフルーツ": "R", "わたし、定時で帰ります": "W", "聖母": "MF", "定年オヤジ改造計画": "F", "雨の降る日は学校へ行かない": "Y", "赤ずきん、ピノキオ拾って死体と出会う。": "M", "ランチ酒": "GW", "ナゾトキ・ジパング": "M", "愉楽にて": "R", "中島ハルコは懲りてない！": "H", "店長がバカすぎて": "W", "最高のアフタヌーンティー": "GW", "AX": "MF", "終点のあの子": "Y", "チュベローズで待ってる age22": "W", "ねじまき片思い": "R", "何様": "YW", "校閲ガール ア・ラ・モード": "W", "私をくいとめて": "R", "5人の、ジュンコ": "M", "あなたのぜい肉落とします": "H", "世界地図の下書き": "Y", "たそがれ大食堂": "G", "クワトロフォルマッジ": "M", "サロメ": "H", "Nのために": "MR", "平凡": "H", "伊藤くんAtoE": "R", "億男": "H", "転職の魔王様": "W", "連写": "M", "向こう側の、ヨーコ": "H", "総選挙ホテル": "W", "PK": "M", "本屋のダイアナ": "Y", "オルタネート": "Y", "婚活食堂": "GR", "校閲ガール": "W", "黄金比の縁": "W", "つめたい夜に": "H", "途方もなく霧は流れる": "H", "おばちゃんたちのいるところ": "H", "セシルのもくろみ": "H", "むかし僕が死んだ家": "M", "Iの悲劇": "MW", "わたし、定時で帰ります 2": "W", "栞と嘘の季節": "MY", "盲目的な恋と友情": "R", "華麗なるギャツビー": "LR", "法廷遊戯": "M", "カフーを待ちわびて": "R", "愚者のエンドロール": "MY", "わたしたちは銀のフォークと薬を手にして": "R", "たった、それだけ": "H", "なんで死体がスタジオに！？": "MW", "夏季限定トロピカルパフェ事件": "MY", "代理母出産、はじめました": "F", "肩ごしの恋人": "R", "ブラックショーマンと名もなき街の殺人": "M", "ただ、それだけでよかったんです": "MY", "変な家2": "M", "同姓同名": "M", "むかしむかしある所に、やっぱり死体がありました": "M", "聖女の救済": "M", "私のなかの彼女": "H", "十角館の殺人": "M", "地雷グリコ": "Y", "元彼の遺言状": "MW", "観測者の殺人": "M", "それは秘密の": "H", "777": "M", "方舟": "M", "科捜研の砦": "MW", "儚い羊たちの祝宴": "M", "ファーストラヴ": "M", "ノルウェイの森": "LR", "人魚の眠る家": "MF", "嚙みあわない会話と、ある過去について": "H", "春季限定いちごタルト事件": "MY", "もう別れてもいいですか": "F", "灼熱": "H", "Red": "R", "紙の月": "H", "水車館の殺人": "M", "無人島ロワイヤル": "M", "絶対正義": "M", "天狗屋敷の殺人": "M", "恋せぬふたり": "H", "おいしいごはんが食べられますように": "WG", "縁結びカツサンド": "G", "羊と鋼の森": "WY", "木洩れ日に泳ぐ魚": "M", "剣持麗子のワンナイト推理": "MW", "正欲": "H", "スロウハイツの神様（上）": "Y", "お探し物は図書館まで": "H", "今日未明": "M", "喫茶おじさん": "G", "最後の鑑定人": "MW", "何者": "YW", "たまごの旅人": "W", "月とコーヒー": "H", "三人屋": "G", "生殖記": "H", "舟を編む": "W", "恋とか愛とか優しさなら": "R", "ザ・ロイヤルファミリー": "WF", "駈込み訴え": "L", "対岸の家事": "F", "かわいい結婚": "R", "ついでにジェントルメン": "H", "白鳥とコウモリ（上）": "M", "白鳥とコウモリ（下）": "M", "赤と青とエスキース": "R", "変な地図": "M", "イン・ザ・メガチャーチ": "H", "君が手にするはずだった黄金について": "H", "ガソリン生活": "MF", "スター": "W", "殺人出産": "L", "砂糖菓子の弾丸は撃ちぬけない": "YM", "月曜日の抹茶カフェ": "G", "サンドの女 三人屋": "G", "謎の香りはパン屋から": "MG", "彼女たちの事情": "M", "君のクイズ": "MW", "推しの殺人": "M", "不機嫌な果実": "R", "マイクロスパイ・アンサンブル": "H", "スペードの3": "H", "ある少女にまつわる殺人の告白": "M", "卒業のための犯罪プラン": "M", "蛇にピアス": "L", "看守の流儀": "MW", "さいはての彼女": "H", "とんこつQ&A": "L", "ライ麦畑でつかまえて": "LY", "倒産続きの彼女": "MW", "空飛ぶ広報室": "WR", "ラプラスの魔女": "M", "女王さまの夜食カフェ": "G", "ストロベリー戦争 弁理士・大鳳未来": "MW", "STRANGE HOUSES": "M", "競争の番人": "MW", "女の国会": "WM", "競争の番人 内偵の王子": "MW", "けむたい後輩": "Y", "四維街一号に暮らす五人": "H", "もういちど生まれる": "Y", "女王さまの休日": "G", "卒業": "MY", "流星の絆": "MF", "往復書簡": "M", "恋のゴンドラ": "RM", "彼女は頭が悪いから": "H", "夜は短し歩けよ乙女": "RY", "はるか": "M", "1Q84 BOOK1": "L", "1Q84 BOOK2": "L"};
 
 const norm = s => (s||'').normalize('NFKC').toLowerCase()
   .replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0)-0x60))
@@ -902,7 +926,7 @@ const SHELF = SHELF_RAW.split('\n').map(l=>{const [st,t,a,c,x]=l.split('|'); con
 const YEARS = ['2021','2022','2023','2024','2025','2026'];
 const gIndex = id => GENRES.findIndex(g=>g.id===id);
 
-const state = {q:'', g:'all', subs:[], home:false, y:'all', best:false, sort:'new', view: ['#authors','#tsundoku'].includes(location.hash) ? location.hash.slice(1) : 'books'};
+const state = {q:'', g:'all', subs:[], home:false, y:'all', best:false, sort:'new', view: ['#authors','#tsundoku','#covers'].includes(location.hash) ? location.hash.slice(1) : 'books'};
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -959,7 +983,7 @@ function subChips(){
   const base = BOOKS.filter(b=>b.g==='novel' && matches(b));
   state.subs = save;
   const sel = base.filter(b=>save.every(t=>b.subs.includes(t)));
-  const order = ['ミステリ','恋愛','お仕事','青春','家族','ごはん'];
+  const order = ['ミステリ','恋愛','お仕事','青春','家族','ごはん','児童書'];
   return `<div class="subchips" role="group" aria-label="小説のジャンル"><button type="button" class="subchip" data-s="" aria-pressed="${!save.length}">小説すべて <span class="n">${base.length}</span></button>` +
     order.map(t=>{const on=save.includes(t); const n=on?sel.length:sel.filter(b=>b.subs.includes(t)).length; return (n||on)?`<button type="button" class="subchip" data-s="${t}" aria-pressed="${on}">${t} <span class="n">${n}</span></button>`:''}).join('') + `</div>` +
     (save.length>1 ? `<p class="subnote">「${save.join('」×「')}」の両方に当てはまる小説</p>` : (save.length ? `<p class="subnote">ほかのタグも押すと、組み合わせで絞り込めます（例：ミステリ×恋愛）</p>` : ''));
@@ -984,6 +1008,7 @@ function render(){
   $('ylab').querySelectorAll('span').forEach(el=>el.classList.toggle('on', state.y===el.dataset.y));
 
   if (state.view==='tsundoku') { renderTsundoku(); return; }
+  if (state.view==='covers' && shown.length) { renderCovers(shown); return; }
   if (state.view==='authors' && shown.length) { renderAuthors(shown); return; }
   if (!shown.length) {
     $('list').innerHTML = `<div class="empty"><p>当てはまる本は見つかりませんでした。<br>言葉を短くするか、絞り込みを外してみてください。</p><button type="button" id="reset">絞り込みをすべて外す</button></div>`;
@@ -1045,6 +1070,71 @@ function renderTsundoku(){
   }).join('');
   $('list').innerHTML = (html || `<div class="empty"><p>当てはまる本はありません。</p></div>`);
 }
+// ===== 表紙ギャラリー =====
+// 表紙画像は、見ている人のブラウザが Google Books / openBD から取ってくる。取れない本は文字の表紙で出す。
+const COVER_KEY = 'bookshelf-covers-v1';
+let coverCache = {};
+try { coverCache = JSON.parse(localStorage.getItem(COVER_KEY) || '{}'); } catch (e) {}
+const saveCovers = () => { try { localStorage.setItem(COVER_KEY, JSON.stringify(coverCache)); } catch (e) {} };
+const cleanTitle = t => t.replace(/（[上下]）|\(漫画\)|（漫画）|（巻数不明.*?）/g,'').trim();
+async function lookupCover(b){
+  const key = b.t + '|' + b.a;
+  if (key in coverCache) return coverCache[key];
+  let found = null;
+  try {
+    const q = 'intitle:' + cleanTitle(b.t) + (b.a && b.a!=='複数の著者' ? ' inauthor:' + b.a.split('、')[0] : '');
+    const r = await fetch('https://www.googleapis.com/books/v1/volumes?maxResults=5&printType=books&q=' + encodeURIComponent(q));
+    if (r.ok) {
+      const j = await r.json();
+      for (const it of (j.items||[])) {
+        const v = it.volumeInfo || {};
+        const isbn = ((v.industryIdentifiers||[]).find(x=>x.type==='ISBN_13')||{}).identifier || null;
+        const g = v.imageLinks && (v.imageLinks.thumbnail || v.imageLinks.smallThumbnail);
+        if (isbn || g) { found = {isbn, g: g ? g.replace(/^http:/,'https:').replace('&edge=curl','') : null}; if (g) break; }
+      }
+    } else if (r.status === 429) { return undefined; }
+  } catch (e) { return undefined; }
+  coverCache[key] = found; saveCovers();
+  return found;
+}
+const coverQueue = []; let coverActive = 0;
+function pumpCovers(){
+  while (coverActive < 3 && coverQueue.length) {
+    const el = coverQueue.shift(); coverActive++;
+    const b = BOOKS[+el.dataset.i];
+    lookupCover(b).then(c => {
+      if (!c) return;
+      const srcs = [c.isbn && `https://cover.openbd.jp/${c.isbn}.jpg`, c.g].filter(Boolean);
+      const img = new Image(); img.alt = ''; img.loading = 'lazy'; let k = 0;
+      img.onload = () => { if (img.naturalWidth > 20) { el.querySelector('.cv').prepend(img); el.classList.add('has'); } else next(); };
+      img.onerror = () => next();
+      const next = () => { k++; if (k < srcs.length) img.src = srcs[k]; };
+      img.src = srcs[0];
+    }).finally(() => { coverActive--; pumpCovers(); });
+  }
+}
+const coverObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) { coverObserver.unobserve(e.target); coverQueue.push(e.target); }
+  pumpCovers();
+}, {rootMargin:'300px'}) : null;
+function renderCovers(shown){
+  $('result').innerHTML = `<b>${shown.length}</b> 冊`;
+  $('list').innerHTML = backBar() + GENRES.filter(g=>state.g==='all'||state.g===g.id).map(g=>{
+    const items = shown.filter(b=>b.g===g.id).sort(sorter);
+    if (!items.length) return '';
+    return `<section class="genre" style="--c:var(--g-${g.id})">
+      <div class="ghead"><h2>${gicon(g.id,"gic lg")}${g.name}</h2><span class="en">${g.en}</span><span class="n">${items.length}</span><p>${g.desc}</p></div>
+      <ul class="gallery">${items.map(b=>`<li class="gcard" data-i="${BOOKS.indexOf(b)}" style="--c:var(--g-${b.g})">
+        <div class="cv"><div class="ph"><span class="pt">${esc(cleanTitle(b.t))}</span>${b.a?`<span class="pa">${esc(b.a)}</span>`:''}</div>${b.r==='B'?'<span class="best cvb">Best!!</span>':''}</div>
+        <p class="gt">${hl(b.t)}</p>${b.a?`<button class="au gau" type="button" data-a="${esc(b.a)}">${hl(b.a)}</button>`:''}</li>`).join('')}</ul></section>`;
+  }).join('') + `<p class="note">表紙の画像は、開いた人のブラウザが Google Books などから読み込んでいます。見つからない本や、画像を読み込めない環境では、書名だけの表紙で表示されます。</p>`;
+  $('list').querySelectorAll('.gcard').forEach(el => {
+    const b = BOOKS[+el.dataset.i]; const c = coverCache[b.t+'|'+b.a];
+    if (c === null) return;
+    if (coverObserver) coverObserver.observe(el); else coverQueue.push(el);
+  });
+  pumpCovers();
+}
 function setView(v){
   state.view = v;
   try { history.replaceState(null, '', v==='books' ? location.pathname + location.search : '#'+v); }
@@ -1052,7 +1142,7 @@ function setView(v){
   render();
 }
 $('viewsw').addEventListener('click', e => { const b=e.target.closest('button'); if (b) setView(b.dataset.v); });
-addEventListener('hashchange', () => { state.view = ['#authors','#tsundoku'].includes(location.hash) ? location.hash.slice(1) : 'books'; render(); });
+addEventListener('hashchange', () => { state.view = ['#authors','#tsundoku','#covers'].includes(location.hash) ? location.hash.slice(1) : 'books'; render(); });
 $('q').addEventListener('input', e => { state.q = e.target.value; $('searchBox').classList.toggle('has', !!state.q); render(); });
 $('clear').addEventListener('click', () => { $('q').value=''; state.q=''; $('searchBox').classList.remove('has'); render(); $('q').focus(); });
 $('genres').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; state.g = c.dataset.g; if (state.g!=='novel') state.subs=[]; render(); });
@@ -1074,3 +1164,5 @@ render();
 </script>
 </body>
 </html>
+
+</body></html>
