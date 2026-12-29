@@ -1143,12 +1143,27 @@ async function lookupCover(b){
 // ISBN-13（978…）をISBN-10に変換（表紙画像のURLに使う）
 function toIsbn10(i){ if (i.length===10) return i; if (!/^978\d{10}$/.test(i)) return null; const b=i.slice(3,12); let s=0; for (let k=0;k<9;k++) s+=(10-k)*+b[k]; const c=(11-s%11)%11; return b+(c===10?'X':c); }
 const coverQueue = []; let coverActive = 0;
+function showCover(el, c){
+      const i10 = c.isbn && toIsbn10(c.isbn);
+      const srcs = [i10 && `https://images-na.ssl-images-amazon.com/images/P/${i10}.09.LZZZZZZZ.jpg`, c.isbn && `https://cover.openbd.jp/${c.isbn}.jpg`, c.isbn && `https://ndlsearch.ndl.go.jp/thumbnail/${c.isbn}.jpg`, c.g].filter(Boolean);
+      const img = new Image(); img.alt = ''; let k = 0;
+      img.onload = () => { if (img.naturalWidth > 20) { el.querySelector('.cv').prepend(img); el.classList.add('has'); } else next(); };
+      img.onerror = () => next();
+      const next = () => { k++; if (k < srcs.length) img.src = srcs[k]; };
+      img.src = srcs[0];
+}
 function pumpCovers(){
-  while (coverActive < 4 && coverQueue.length) {
+  // ページに書き込み済みのISBNがある本は、問い合わせずにすぐ表紙を出す
+  for (let j = coverQueue.length - 1; j >= 0; j--) {
+    const el = coverQueue[j], b = BOOKS[+el.dataset.i], key = b.t + '|' + b.a;
+    if (key in ISBN_MAP) { coverQueue.splice(j, 1); if (ISBN_MAP[key]) showCover(el, {isbn: ISBN_MAP[key], g: null}); }
+  }
+  while (coverActive < 2 && coverQueue.length) {
     const el = coverQueue.shift(); coverActive++;
     const b = BOOKS[+el.dataset.i];
     lookupCover(b).then(c => {
       if (!c) return;
+      showCover(el, c); return;
       const i10 = c.isbn && toIsbn10(c.isbn);
       const srcs = [i10 && `https://images-na.ssl-images-amazon.com/images/P/${i10}.09.LZZZZZZZ.jpg`, c.isbn && `https://cover.openbd.jp/${c.isbn}.jpg`, c.isbn && `https://ndlsearch.ndl.go.jp/thumbnail/${c.isbn}.jpg`, c.g].filter(Boolean);
       const img = new Image(); img.alt = ''; let k = 0;
