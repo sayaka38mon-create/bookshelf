@@ -296,7 +296,7 @@ AとZ||b|B|
 葉桜の季節に君を想うということ|歌野晶午|q|3|
 ルビンの壺が割れた|宿野かほる|q|B|
 氷菓|米澤穂信|q|2|
-満願|米澤穂信|q|3|
+満願|米澤穂信|q|B|
 王とサーカス|米澤穂信|q||
 ふたりの距離の概算|米澤穂信|q||
 さよなら妖精|米澤穂信|q||
@@ -861,7 +861,11 @@ STRANGE HOUSES|雨穴|n|B|9
 三千円の使いかた|原田ひ香|n|3|`;
 
 // 積読・読みかけ（2026年の読書キロクの「積読」「進行中」）
-const SHELF_RAW = `p|さみしい夜にはペンを持て|古賀史健|l|x
+const SHELF_RAW = `p|白夜行|東野圭吾|n
+p|考えごとしたい旅 フィンランドとシナモンロール|益田ミリ|e
+p|ハサミ男|殊能将之|q
+p|汝、星のごとく|凪良ゆう|n
+p|さみしい夜にはペンを持て|古賀史健|l|x
 p|自分のために料理をつくる|星野概念|l|x
 p|きみのお金は誰のため|田内学|l|x
 p|旅をする木|星野道夫|e
@@ -1121,8 +1125,11 @@ async function viaNDL(b){
   const isbn = isbns.find(x=>/^9784/.test(x)) || isbns.find(x=>x.length===10 && /^4/.test(x)) || isbns.find(x=>x.length===13);
   return isbn ? {isbn, g:null} : null;
 }
+// 書名|著者 → ISBN（一度だけ調べてページに書き込んだもの。空文字は「探したが見つからなかった」）
+const ISBN_MAP = /*ISBN_MAP*/{}/*END*/;
 async function lookupCover(b){
   const key = b.t + '|' + b.a;
+  if (key in ISBN_MAP) return ISBN_MAP[key] ? {isbn: ISBN_MAP[key], g: null} : null;
   if (key in coverCache) return coverCache[key];
   let found = null, failed = 0;
   for (const fn of [viaNDL, viaGoogle]) {
