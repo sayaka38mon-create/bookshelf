@@ -1090,7 +1090,7 @@ function renderTsundoku(){
 }
 // ===== 表紙ギャラリー =====
 // 表紙画像は、見ている人のブラウザが Google Books / openBD から取ってくる。取れない本は文字の表紙で出す。
-const COVER_KEY = 'bookshelf-covers-v2';
+const COVER_KEY = 'bookshelf-covers-v3';
 let coverCache = {};
 try { coverCache = JSON.parse(localStorage.getItem(COVER_KEY) || '{}'); } catch (e) {}
 const saveCovers = () => { try { localStorage.setItem(COVER_KEY, JSON.stringify(coverCache)); } catch (e) {} };
@@ -1117,30 +1117,34 @@ async function viaNDL(b){
   if (!r.ok) throw new Error('ndl ' + r.status);
   const txt = await r.text();
   const isbns = [...txt.matchAll(/ISBN[^>]*>\s*([0-9X-]{10,17})\s*</g)].map(m=>m[1].replace(/-/g,''));
-  const isbn = isbns.find(x=>x.length===13) || isbns[0];
+  // 日本の本（978-4…／4…）のISBNを優先。韓国語版などの翻訳版を拾わないように
+  const isbn = isbns.find(x=>/^9784/.test(x)) || isbns.find(x=>x.length===10 && /^4/.test(x)) || isbns.find(x=>x.length===13);
   return isbn ? {isbn, g:null} : null;
 }
 async function lookupCover(b){
   const key = b.t + '|' + b.a;
   if (key in coverCache) return coverCache[key];
   let found = null, failed = 0;
-  for (const fn of [viaGoogle, viaNDL]) {
-    try { const f = await fn(b); if (f) { found = found ? {isbn: found.isbn||f.isbn, g: found.g||f.g} : f; if (found.isbn && found.g) break; } }
+  for (const fn of [viaNDL, viaGoogle]) {
+    try { const f = await fn(b); if (f) { found = found ? {isbn: found.isbn||f.isbn, g: found.g||f.g} : f; if (found.isbn || found.g) break; } }
     catch (e) { failed++; console.warn('[表紙]', b.t, e.message); }
   }
   if (!found && failed) return undefined; // 通信できなかったときは覚えずに、次に開いたときにもう一度探す
   coverCache[key] = found; saveCovers();
   return found;
 }
+// ISBN-13（978…）をISBN-10に変換（表紙画像のURLに使う）
+function toIsbn10(i){ if (i.length===10) return i; if (!/^978\d{10}$/.test(i)) return null; const b=i.slice(3,12); let s=0; for (let k=0;k<9;k++) s+=(10-k)*+b[k]; const c=(11-s%11)%11; return b+(c===10?'X':c); }
 const coverQueue = []; let coverActive = 0;
 function pumpCovers(){
-  while (coverActive < 3 && coverQueue.length) {
+  while (coverActive < 4 && coverQueue.length) {
     const el = coverQueue.shift(); coverActive++;
     const b = BOOKS[+el.dataset.i];
     lookupCover(b).then(c => {
       if (!c) return;
-      const srcs = [c.isbn && `https://cover.openbd.jp/${c.isbn}.jpg`, c.isbn && `https://ndlsearch.ndl.go.jp/thumbnail/${c.isbn}.jpg`, c.g].filter(Boolean);
-      const img = new Image(); img.alt = ''; img.loading = 'lazy'; let k = 0;
+      const i10 = c.isbn && toIsbn10(c.isbn);
+      const srcs = [i10 && `https://images-na.ssl-images-amazon.com/images/P/${i10}.09.LZZZZZZZ.jpg`, c.isbn && `https://cover.openbd.jp/${c.isbn}.jpg`, c.isbn && `https://ndlsearch.ndl.go.jp/thumbnail/${c.isbn}.jpg`, c.g].filter(Boolean);
+      const img = new Image(); img.alt = ''; let k = 0;
       img.onload = () => { if (img.naturalWidth > 20) { el.querySelector('.cv').prepend(img); el.classList.add('has'); } else next(); };
       img.onerror = () => next();
       const next = () => { k++; if (k < srcs.length) img.src = srcs[k]; };
@@ -1162,7 +1166,7 @@ function renderCovers(shown){
       <ul class="gallery">${items.map(b=>`<li class="gcard" data-i="${BOOKS.indexOf(b)}" style="--c:var(--g-${b.g})">
         <div class="cv"><div class="ph"><span class="pt">${esc(cleanTitle(b.t))}</span>${b.a?`<span class="pa">${esc(b.a)}</span>`:''}</div>${b.r==='B'?'<span class="best cvb">Best!!</span>':''}</div>
         <p class="gt">${hl(b.t)}</p>${b.a?`<button class="au gau" type="button" data-a="${esc(b.a)}">${hl(b.a)}</button>`:''}</li>`).join('')}</ul></section>`;
-  }).join('') + `<p class="note">表紙の画像は、開いた人のブラウザが Google Books などから読み込んでいます。見つからない本や、画像を読み込めない環境では、書名だけの表紙で表示されます。</p>`;
+  }).join('') + `<p class="note">表紙の画像は、開いた人のブラウザが国立国会図書館サーチなどで本を探して読み込んでいます。claude.aiの中で開いたときは、外の画像を読み込めないため表示されません。見つからない本や、画像を読み込めない環境では、書名だけの表紙で表示されます。</p>`;
   $('list').querySelectorAll('.gcard').forEach(el => {
     const b = BOOKS[+el.dataset.i]; const c = coverCache[b.t+'|'+b.a];
     if (c === null) return;
